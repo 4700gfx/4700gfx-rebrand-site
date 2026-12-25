@@ -1,63 +1,63 @@
 
 
-const {G,RM,$,$$,ck} = GFX;
+const {G,RM,$,$$,ck} = GFX; const A = G && !RM;
 const P = {"nail-canvas": {"slug": "nail-canvas", "n": "The Nail Canvas", "cat": "Beauty", "catk": "beauty", "tag": "Premium nail salon website", "pkg": "Elevate", "time": "4 weeks", "pages": "5 pages", "img": "nailcanvas", "gal": ["nc-hero", "nc-testimony", "nc-benefits"], "before": ["nc-before-hero", "nc-before-services", "nc-before-about"], "after": ["nc-hero", "nc-benefits", "nc-testimony"], "brief": "The salon booked every appointment by phone, so the owner lost time to calls and missed bookings after hours. The old site did not show the quality of the work.", "built": "A mobile-first, 5-page salon site built around services, client stories and a gallery tied to online booking. Clients can now book any time of day, and confirmations go out on their own.", "hl": ["Hero section built around professional photography", "Service menu with pricing and descriptions", "Client testimonial carousel with star ratings", "Benefits section that explains what sets the salon apart", "Mobile-first booking for clients on the go"], "res": [["2", "x", "Online bookings"], ["80", "%", "Of booking tasks automated"], ["15", "hrs", "Saved each week"]], "q": "Mr. Shekelton is very professional and is a master at his craft. The communication was the best I\u2019ve ever received from a business. 1000% recommend.", "qn": "Melant Edenfield", "qr": "Owner, The Nail Canvas", "live": "thenailcanvas.com"}, "enterprises": {"slug": "enterprises", "n": "4700 Enterprises", "cat": "Music and media", "catk": "music", "tag": "Full record label relaunch", "pkg": "Growth", "time": "6 weeks", "pages": "8 pages", "img": "enterprises", "gal": ["enterprises", "ent-team", "ent-about"], "brief": "The label needed a web presence that matched its artists and divisions. Its site sat on page three of Google for its key search terms.", "built": "A full relaunch: eight custom-coded pages for team profiles, divisions and services, built in React with layered motion throughout.", "hl": ["Custom-coded multi-page site with smooth navigation", "Team profiles with filtering", "Service showcase with interactive hover effects", "Responsive on every device", "Contact forms with real-time checks"], "res": [["75", "%", "Traffic growth"], ["1", "#", "Google ranking for key terms"], ["250", "%", "SEO growth"]], "q": "4700 GFX Studios really brought our vision to life! The site runs smooth, looks amazing on mobile, and helped us elevate how we present our artists online.", "qn": "Tavares Kidd", "qr": "CEO and Executive Producer, 4700 Enterprises", "live": "4700enterprises.com"}, "moh": {"slug": "moh", "n": "Manifests of Hope", "cat": "Healthcare", "catk": "health", "tag": "Rebrand and Shopify store", "pkg": "Elevate", "time": "5 weeks", "pages": "6 pages", "img": "moh", "gal": ["moh", "moh-services", "moh-faq"], "brief": "The business needed a rebrand that customers could navigate easily and that kept the look the founder wanted. Website traffic was inconsistent.", "built": "A 6-page platform built around trust: testimonials, detailed service pages, a full FAQ and a clear contact path, with a store the owner can run day to day.", "hl": ["Testimonials section that builds trust", "Service pages with clear explanations", "FAQ accordion for quick answers", "Footer with several ways to get in touch"], "res": [["75", "%", "Sales increase"], ["1.5", "x", "Traffic"], ["85", "%", "Mobile conversion"]], "q": "I needed a website rebrand that was easy for customers to navigate as well as maintain the look that I was going for. There was communication through the entire process to ensure I received exactly what I wanted.", "qn": "Hope Simmons", "qr": "Founder and CEO, Manifests of Hope", "live": "moh.life"}, "zubar": {"slug": "zubar", "n": "ZuBar South Florida", "cat": "Hospitality", "catk": "hosp", "tag": "Lounge and event space landing page", "pkg": "Launch", "time": "4 weeks", "pages": "Single page", "img": "zubar", "gal": ["zubar", "zubar-events"], "brief": "The lounge had a generic site with low engagement and no clear path for guests to reach out about events.", "built": "A single-page Launch build with video pop-ups, newsletter sign-up and a contact form for leads, in a design that matches the brand.", "hl": ["Sections set in the brand's own fonts", "Pop-ups that invite guests to act", "Contact form built for event leads", "Mobile-first layout", "Ongoing maintenance and brand support"], "res": [["58", "%", "Lower bounce rate"], ["4.2", "min", "Average session"], ["30", "%", "More leads"]], "q": "I came with an unclear mind of what I wanted for my brand & Shekelton was able to take all of my concerns and put together a beautifully branded website. 10/10 would recommend.", "qn": "Maria Bharosigh", "qr": "CEO and Owner, ZuBar South Florida", "live": "zubarfl.com"}, "brave": {"slug": "brave", "n": "Brave Guidance Counseling", "cat": "Mental health care", "catk": "mental", "tag": "First website for a private practice", "pkg": "[FILL]", "time": "[FILL]", "pages": "[FILL]", "img": "braveguidance", "gal": ["braveguidance", "bg-services", "bg-treatment"], "brief": "A private counseling practice needed its first website, one that feels calm and helps people find the right service quickly.", "built": "A calm, clear site with service and treatment pages, an FAQ and lead capture built in.", "hl": ["Calm design that puts visitors at ease", "Service and treatment pages", "Intuitive navigation to key information", "Lead capture built in"], "res": [["65", "%", "More traffic"], ["92", "%", "Client satisfaction"], ["30", "%", "More leads"]], "q": "It is beautifully designed with such professional and creative touch that immediately captures your eye! Navigation is intuitive, allowing my visitors to find key information quickly.", "qn": "Sylvia Dowers", "qr": "CEO and Counselor, Brave Guidance Counseling Services", "live": ""}};
 const order = Object.keys(P);
 let key = (document.getElementById('gfx-page')||{}).dataset?.slug || location.hash.slice(1); if (!P[key]) key = 'nail-canvas';
 
-const p = P[key], nx = P[order[(order.indexOf(key)+1)%order.length]];
+const p = P[key], nx = P[order[(order.indexOf(key)+1)%order.length]], i0 = order.indexOf(key)+1;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fill = v => v.includes('[FILL]') ? '<span class="fill">to add</span>' : esc(v);
 const num = r => r[1]==='#' ? `<b data-n="${r[0]}" data-p="#">#${r[0]}</b>` : `<b data-n="${r[0]}" data-d="${r[0].includes('.')?1:0}" data-s="${r[1]}">${r[0]}${r[1]}</b>`;
 const ini = n => n.split(' ').map(x=>x[0]).join('').slice(0,2);
+const ln = (a, ac) => a.map((t,i)=>`<span class="ln"><span${i===ac?' class="ac"':''}>${t}</span></span>`).join('');
+const mt = (n,l,r) => `<div class="meta" data-meta><span>//${n}</span><span>${l}</span><i></i>${r?`<b>${r}</b>`:''}</div>`;
 
 const ba = p.before ? `
-<section class="sec"><div class="w"><div class="split"><div class="lab"><span class="eye" data-i="03">Before and after</span><h3>Same business.<br>New first impression.</h3><p class="mut" style="margin-top:14px">Drag the handle to compare the old site with the new build.</p></div>
+<section class="sec dark grid"><div class="w"><div class="split"><div class="lab">${mt('04','Before and after')}<h2 class="hd2">${ln(['Same business.','New first look.'],1)}</h2><p class="big mut" style="margin-top:16px">Drag the handle to compare the old site with the new build.</p></div>
 <div><div class="ba" id="ba" style="--x:50%"><img src="/img/${p.before[0]}.webp" alt="Old ${esc(p.n)} site"><img class="af" src="/img/${p.after[0]}.webp" alt="New ${esc(p.n)} site"><span class="lb2 l1">Before</span><span class="lb2 l2">After</span><span class="hd"><i><svg viewBox="0 0 24 24"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></i></span></div>
 <div class="batabs" id="batabs">${['Home','Services','About'].map((t,i)=>`<button type="button" class="chip" aria-pressed="${i?'false':'true'}" data-i="${i}">${ck}${t}</button>`).join('')}</div></div></div></div></section>` : '';
-if (!$('#cs').firstElementChild) $('#cs').innerHTML = `
-<section class="cs-hero"><div class="orb" aria-hidden="true" style="left:70%;top:20%"></div><div class="w" style="position:relative">
-  <nav class="crumbs" data-in aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work">Work</a><span>/</span><b style="font-weight:500;color:var(--l)">${esc(p.n)}</b></nav>
-  <span class="eye" data-in>${esc(p.cat)} · Case study</span>
-  <h1 class="csh">${esc(p.n).split(' ').map(x=>`<span class="ln"><span>${x}</span></span>`).join(' ')}</h1>
-  <p class="lead" data-in style="margin-top:22px;font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:56ch">${esc(p.tag)}. ${esc(p.built)}</p>
-  <div class="cs-meta" data-in><div><span>Package</span><b>${fill(p.pkg)}</b></div><div><span>Timeline</span><b>${fill(p.time)}</b></div><div><span>Scope</span><b>${fill(p.pages)}</b></div><div><span>Live site</span><b>${p.live?esc(p.live):'<span class="fill">to add</span>'}</b></div></div>
-</div>
-<div class="w"><div class="cs-shot" id="shot"><div class="stk"><div class="fr" id="fr"><img src="/img/${p.gal[0]}.webp" alt="${esc(p.n)} homepage"></div></div></div></div></section>
-<section class="sec"><div class="w"><div class="split"><div class="lab"><span class="eye" data-i="01">The brief</span><h3>Where they started.</h3></div><div class="rich" data-rv><p>${esc(p.brief)}</p></div></div></div></section>
-<section class="sec tight"><div class="w"><div class="split"><div class="lab"><span class="eye" data-i="02">What we built</span><h3>The build, piece by piece.</h3><p class="mut" style="margin-top:14px">${esc(p.built)}</p></div><ol class="hl" data-st>${p.hl.map((h,i)=>`<li><b>0${i+1}</b><span>${esc(h)}</span></li>`).join('')}</ol></div></div></section>
+const PRE = !!$('#cs').firstElementChild;
+if (!PRE) $('#cs').innerHTML = `
+<section class="ph dark grid"><span class="xh tl" aria-hidden="true"></span><span class="xh tr" aria-hidden="true"></span><div class="hglow" aria-hidden="true"></div><div class="w" style="position:relative">
+  <nav class="crumbs" data-in aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work">Work</a><span>/</span><b>${esc(p.n)}</b></nav>
+  ${mt('0'+i0,'Case study',esc(p.cat))}
+  <h1 aria-label="${esc(p.n)}">${ln(p.n.split(' ').length>2?[p.n.split(' ').slice(0,-1).join(' '),p.n.split(' ').slice(-1)[0]+'.']:[p.n+'.'], p.n.split(' ').length>2?1:-1)}</h1>
+  <p class="lead" data-in>${esc(p.tag)}. ${esc(p.brief)}</p>
+  <div class="spec" data-in><div><small>Package</small><b>${fill(p.pkg)}</b></div><div><small>Timeline</small><b>${fill(p.time)}</b></div><div><small>Scope</small><b>${fill(p.pages)}</b></div><div><small>Live site</small><b>${p.live?esc(p.live):'<span class="fill">to add</span>'}</b></div></div>
+  <div class="shotf" data-in><div class="bar3"><b></b><b></b><b></b><span>${p.live?esc(p.live):'preview'}</span></div><div class="vp"><img src="/img/${p.img}.webp" alt="${esc(p.n)} homepage" data-par></div></div>
+</div></section>
+<section class="sec paper grid"><div class="w"><div class="split">
+  <div class="lab">${mt('01','What we built')}<h2 class="hd2">${ln(['The','build.'],1)}</h2></div>
+  <div><p class="big" style="margin-bottom:26px">${esc(p.built)}</p><ol class="hl" data-st>${p.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></div>
+</div></div></section>
+<section class="sec dark grid"><div class="w">${mt('02','Results','Reported by the owner')}<div class="res" data-st>${p.res.map(r=>`<div>${num(r)}<span>${esc(r[2])}</span></div>`).join('')}</div></div></section>
+<section class="sec paper grid"><div class="w">${mt('03','Pages',p.gal.length+' screens')}<div class="gal" data-st>${p.gal.map((g,i)=>`<figure><img class="bgb" src="/img/${g}.webp" alt="" aria-hidden="true" style="position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) brightness(.45)"><img src="/img/${g}.webp" alt="${esc(p.n)} page ${i+1}" loading="lazy" style="position:relative"><figcaption>Screen 0${i+1}</figcaption></figure>`).join('')}</div></div></section>
 ${ba}
-<section class="sec tight"><div class="w"><span class="eye" data-i="${p.before?'04':'03'}">Inside the site</span></div><div class="gal" id="gal">${p.gal.map(g=>`<figure data-cur="Drag"><img src="/img/${g}.webp" alt="${esc(p.n)} page" loading="lazy"></figure>`).join('')}</div></section>
-<section class="sec"><div class="w"><span class="eye" data-i="${p.before?'05':'04'}">Results</span><h2 style="margin-bottom:34px"><span class="ln"><span>What changed</span></span><span class="ln"><span>after launch.</span></span></h2>
-<div class="res" data-st>${p.res.map(r=>`<div class="card spot blur">${num(r)}<span>${esc(r[2])}</span></div>`).join('')}</div><p class="mut" style="margin-top:16px;font-size:14px">Numbers reported by the owner after launch.</p></div></section>
-<section class="sec"><div class="w"><div class="cq" data-rv><div class="qm" style="font:700 120px/.5 Rajdhani,sans-serif;color:var(--s);height:50px">\u201C</div><blockquote>${esc(p.q)}</blockquote><div class="who"><span class="av">${ini(p.qn)}</span><div style="text-align:left"><div style="font:600 18px Rajdhani,sans-serif;color:var(--w)">${esc(p.qn)}</div>${esc(p.qr)}</div></div></div></div></section>
-<section class="sec tight"><div class="w"><a class="nextp spot blur" href="/work/${nx.slug}" data-cur="Next" data-rv><div class="nt"><span class="eye">Next project</span><h3>${esc(nx.n)}</h3><p class="mut">${esc(nx.tag)}</p><span class="tl">View the case study →</span></div><div class="ni"><img src="/img/${nx.img}.webp" alt="" loading="lazy"></div></a></div></section>
-<section class="cta2"><div class="orb" aria-hidden="true"></div><div class="w" style="position:relative"><h2 id="bh"><span class="ln"><span>Want results</span></span><span class="ln"><span>like these?</span></span></h2><p class="big">Start with a free audit of your current site, or book a call to plan a new one.</p><div class="acts"><a class="btn p mag" href="/audit">Get a free site audit <span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn o mag" href="/book">Book a discovery call</a></div></div></section>`;
-GFX.bindSpots();
-// before and after slider
-const baEl = $('#ba');
-if (baEl){
-  let drag = false;
-  const set = x=>{ const r = baEl.getBoundingClientRect(); const v = Math.max(0,Math.min(100,(x-r.left)/r.width*100)); baEl.style.setProperty('--x', v+'%'); };
-  baEl.addEventListener('pointerdown', e=>{ drag = true; set(e.clientX); });
-  addEventListener('pointermove', e=>{ if (drag) set(e.clientX); });
-  addEventListener('pointerup', ()=>drag = false);
-  $('#batabs').addEventListener('click', e=>{ const b = e.target.closest('.chip'); if (!b) return; const i = +b.dataset.i; $$('#batabs .chip').forEach(x=>x.setAttribute('aria-pressed', x===b)); const [bi,ai] = baEl.querySelectorAll('img'); bi.src = `/img/${p.before[i]}.webp`; ai.src = `/img/${p.after[i]}.webp`; if (G && !RM) gsap.fromTo(baEl,{opacity:.4,scale:.98},{opacity:1,scale:1,duration:.6,ease:'expo.out'}); });
-  if (G && !RM){ const o = {x:50}; gsap.timeline({scrollTrigger:{trigger:baEl,start:'top 75%',once:true}}).to(o,{x:18,duration:1,ease:'power3.inOut',onUpdate:()=>baEl.style.setProperty('--x',o.x+'%')}).to(o,{x:82,duration:1.2,ease:'power3.inOut',onUpdate:()=>baEl.style.setProperty('--x',o.x+'%')}).to(o,{x:50,duration:.9,ease:'power3.inOut',onUpdate:()=>baEl.style.setProperty('--x',o.x+'%')}); }
+<section class="sec paper grid"><div class="w"><figure class="cq" style="margin:0">${mt('05','In their words')}<blockquote data-words>${esc(p.q)}</blockquote><figcaption class="who"><span class="av">${ini(p.qn)}</span><span><b style="font:700 19px Rajdhani,sans-serif;display:block">${esc(p.qn)}</b><span style="font-size:14px;opacity:.7">${esc(p.qr)}</span></span></figcaption></figure></div></section>
+<section class="sec dark grid tight" style="padding-bottom:clamp(60px,8vw,110px)"><div class="w"><a class="nextp" href="/work/${nx.slug}" data-cur="Next"><img src="/img/${nx.img}.webp" alt=""><div class="in2"><div><span class="tag">Next project</span><h3 style="margin-top:12px">${esc(nx.n)}</h3></div><span class="sq"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div></section>`;
+const bx = $('#ba');
+if (bx){
+  let drag = false; const set = x => { const r = bx.getBoundingClientRect(); bx.style.setProperty('--x', Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'%'); };
+  bx.addEventListener('pointerdown', e=>{ drag = true; set(e.clientX); });
+  addEventListener('pointermove', e=>{ if (drag) set(e.clientX); }); addEventListener('pointerup', ()=>drag = false);
+  $('#batabs').addEventListener('click', e=>{ const b = e.target.closest('.chip'); if (!b) return; $$('#batabs .chip').forEach(x=>x.setAttribute('aria-pressed', x===b)); const i = +b.dataset.i; bx.children[0].src = `/img/${p.before[i]}.webp`; bx.children[1].src = `/img/${p.after[i]}.webp`; });
+  if (A) gsap.fromTo(bx,{'--x':'85%'},{'--x':'50%',duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:bx,start:'top 75%'}});
 }
-// drag the gallery on desktop
-const gal = $('#gal');
-if (GFX.FINE){ let d = false, sx = 0, sl = 0; gal.addEventListener('pointerdown', e=>{ d = true; sx = e.clientX; sl = gal.scrollLeft; gal.style.scrollSnapType='none'; }); addEventListener('pointermove', e=>{ if (d) gal.scrollLeft = sl-(e.clientX-sx); }); addEventListener('pointerup', ()=>{ if (d){ d = false; gal.style.scrollSnapType=''; } }); }
-if (G && !RM){
-  gsap.timeline({defaults:{ease:'expo.out'},delay:.45}).from('.csh .ln>span',{yPercent:110,duration:1.2,stagger:.08}).from('.cs-hero [data-in]',{y:28,opacity:0,duration:1,stagger:.07},.2).from('#fr',{y:80,opacity:0,duration:1.4},.3);
-  if (innerWidth > 900) gsap.fromTo('#fr',{scale:1,borderRadius:'28px'},{scale:.82,borderRadius:'40px',ease:'none',scrollTrigger:{trigger:'#shot',start:'top 90px',end:'bottom bottom',scrub:.8}});
-  $$('h2').forEach(h=>{ const l = h.querySelectorAll('.ln>span'); if (l.length) gsap.from(l,{yPercent:110,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}); });
-  $$('[data-rv]').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
-  $$('[data-st]').forEach(el=>gsap.from(el.children,{y:30,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  $$('.split .lab').forEach(el=>gsap.from(el,{y:30,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  $$('.res [data-n]').forEach(el=>{ const end = +el.dataset.n, d = +(el.dataset.d||0), s = el.dataset.s||'', pr = el.dataset.p||'', o = {v:0}; gsap.to(o,{v:end,duration:2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%',once:true},onUpdate:()=>el.textContent = pr+o.v.toFixed(d)+s}); });
-  gsap.from('#gal figure',{x:120,opacity:0,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#gal',start:'top 85%'}});
-  const bh = $('#bh'); gsap.fromTo(bh,{scale:.84},{scale:1,ease:'none',scrollTrigger:{trigger:bh,start:'top bottom',end:'center 55%',scrub:true}});
+
+if (A && PRE){
+  $$('#cs .gal figure img:not(.bgb)').forEach(im=>gsap.from(im,{scale:1.2,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:im,start:'top 90%'}}));
+  ScrollTrigger.refresh();
+}
+else if (A){
+  const tl = gsap.timeline({defaults:{ease:'expo.out'},delay:.35});
+  tl.from('.ph h1 .ln>span',{yPercent:110,duration:1.2,stagger:.08},0).from('.ph [data-in]',{y:28,opacity:0,duration:1,stagger:.07},.25).from('.ph .meta i',{scaleX:0,duration:1.4},.1);
+  $$('#cs h2').forEach(h=>gsap.from(h.querySelectorAll('.ln>span'),{yPercent:110,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+  $$('#cs [data-st]').forEach(el=>gsap.from(el.children,{y:50,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  $$('#cs [data-n]').forEach(el=>{ const end = +el.dataset.n, d = +(el.dataset.d||0), s = el.dataset.s||'', pp = el.dataset.p||'', o = {v:0}; gsap.to(o,{v:end,duration:2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 94%',once:true},onUpdate:()=>el.textContent = pp+o.v.toFixed(d)+s}); });
+  $$('#cs [data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:.8}}));
+  $$('#cs .gal figure img:not(.bgb)').forEach(im=>gsap.from(im,{scale:1.2,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:im,start:'top 90%'}}));
+  const q = $('#cs [data-words]'); if (q){ q.innerHTML = q.textContent.split(' ').map(t=>`<span class="wd">${t}</span>`).join(' '); gsap.fromTo(q.querySelectorAll('.wd'),{opacity:.18},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:q,start:'top 80%',end:'bottom 50%',scrub:.6}}); }
   ScrollTrigger.refresh();
 }
 

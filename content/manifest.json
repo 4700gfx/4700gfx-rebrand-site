@@ -1,122 +1,77 @@
 {
  "404": {
   "route": "/404",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "about": {
   "route": "/about",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "audit": {
   "route": "/audit",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "book": {
   "route": "/book",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "case": {
   "route": "/work/[slug]",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "checklist": {
   "route": "/checklist",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "contact": {
   "route": "/contact",
-  "css": false,
-  "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "js": false,
+  "flip": false
  },
  "index": {
   "route": "/",
-  "css": true,
   "js": true,
-  "site_css": false,
-  "flip": false,
-  "body_class": "class=\"lock\""
+  "flip": false
  },
  "insights": {
   "route": "/insights",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "post": {
   "route": "/insights/before-hiring-a-web-designer",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "pricing": {
   "route": "/pricing",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "privacy": {
   "route": "/privacy",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "services": {
   "route": "/services",
-  "css": false,
-  "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "js": false,
+  "flip": false
  },
  "terms": {
   "route": "/terms",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": false,
-  "body_class": ""
+  "flip": false
  },
  "work": {
   "route": "/work",
-  "css": false,
   "js": true,
-  "site_css": true,
-  "flip": true,
-  "body_class": ""
+  "flip": true
  }
 }
