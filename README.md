@@ -16,6 +16,8 @@ npm run build && npm start
 ```
 
 ## Go live on Vercel
+`vercel.json` turns off automatic Vercel deploys for the `nextjs-site` branch, so pushes here don't build on the old site's Vercel project. Remove that line (or point a new Vercel project at this branch) when you're ready to deploy.
+
 1. Push this folder to a private GitHub repo.
 2. In Vercel: Add New > Project > import the repo (framework: Next.js, no settings to change).
 3. Environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms show "That didn't send".
