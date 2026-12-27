@@ -970,3 +970,19 @@ a.pill:hover{background:var(--s);color:var(--w);box-shadow:none}
 .found .mut{color:var(--mut)}
 .spec b{overflow-wrap:anywhere}
 @media(max-width:900px){.spec b{font-size:17px}.srow>button{padding:20px 14px}.srow .bi{padding:0 14px 24px}}
+
+/* polish pass: case galleries, pricing card alignment, footer wordmark, comparison table on phones */
+.gal{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gal figure,.gal figure:first-child{grid-row:auto;aspect-ratio:16/9}
+.tier .bf{min-height:3em;line-height:1.5}
+.huge .wd{display:inline-block;white-space:nowrap}
+.huge .wd:hover{color:transparent;-webkit-text-stroke-color:rgba(122,146,153,.55)}
+@media(min-width:901px){.huge{font-size:min(calc((100vw - 140px) / 9),144px)}}
+@media(max-width:900px){
+  .cmp tbody th,.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:var(--w);box-shadow:1px 0 0 rgba(10,10,8,.1)}
+  .cmp thead th:first-child{z-index:3}
+  .cmp tbody th{width:116px;min-width:116px}
+}
+.skip{position:fixed;left:12px;top:12px;z-index:130;padding:12px 18px;border-radius:999px;background:var(--w);color:var(--ink);font:600 15px Rajdhani,sans-serif;letter-spacing:.04em;transform:translateY(-160%);transition:transform .3s var(--out)}
+.skip:focus{transform:none}
+main:focus{outline:0}

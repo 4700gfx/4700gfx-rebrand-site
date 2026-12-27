@@ -36,7 +36,9 @@ function onScroll(y){
   lastY = y;
   const bar = $('#mbar'); if (bar) bar.classList.toggle('show', y > innerHeight*.5);
 }
+if (mm) mm.inert = true;   // closed menu stays out of the tab order and screen readers
 function setMenu(o){
+  mm.inert = !o;
   nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); document.body.classList.toggle('lock', o);
   if (lenis) o ? lenis.stop() : lenis.start();
   if (!A){ mm.style.height = o ? 'auto' : '0'; return; }
@@ -44,6 +46,7 @@ function setMenu(o){
   else gsap.to(mm,{height:0,duration:.5,ease:'expo.inOut'});
 }
 if (mb) mb.addEventListener('click', ()=>setMenu(!nav.classList.contains('open')));
+addEventListener('keydown', e=>{ if (e.key === 'Escape' && nav && nav.classList.contains('open')){ setMenu(false); mb.focus(); } });
 
 /* smooth scroll */
 let lenis = null;
@@ -62,6 +65,7 @@ document.addEventListener('click', e=>{
     const t = document.querySelector(href); if (!t) return;
     if (nav && nav.classList.contains('open')) setMenu(false);
     if (lenis) lenis.scrollTo(t,{offset:-90,duration:1.3}); else t.scrollIntoView({behavior:RM?'auto':'smooth'});
+    if (t.hasAttribute('tabindex')) t.focus({preventScroll:true});
     return;
   }
   const here = location.pathname;
@@ -245,7 +249,7 @@ if (A){
   });
   // screenshots unroll when they enter
   $$('.srow .shot, .bx.img, .gal figure, .shotf .vp').forEach(el=>gsap.from(el,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 90%'}}));
-  const hg = $('#huge'); if (hg){ hg.innerHTML = [...hg.textContent].map(c=>c===' '?' ':`<span>${c}</span>`).join(''); gsap.from('#huge span',{yPercent:100,opacity:0,duration:1.2,stagger:.025,ease:'expo.out',scrollTrigger:{trigger:hg,start:'top 98%'}}); }
+  const hg = $('#huge'); if (hg){ hg.innerHTML = hg.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' '); gsap.from('#huge .wd>span',{yPercent:100,opacity:0,duration:1.2,stagger:.025,ease:'expo.out',scrollTrigger:{trigger:hg,start:'top 98%'}}); }
   const bh = $('#bh'); if (bh) gsap.fromTo(bh,{scale:.86},{scale:1,ease:'none',scrollTrigger:{trigger:bh,start:'top bottom',end:'center 55%',scrub:true}});
   $$('.floor').forEach(f=>gsap.fromTo(f,{rotationX:72,transformPerspective:700},{rotationX:60,transformPerspective:700,ease:'none',scrollTrigger:{trigger:f.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
   addEventListener('load', ()=>ScrollTrigger.refresh());
