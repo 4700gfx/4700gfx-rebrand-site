@@ -1,5 +1,5 @@
 // Receives the site's forms and passes them to Formspree, which emails them to 4700 GFX.
-// Needs FORMSPREE_FORM_ID set in Vercel (Project Settings > Environment Variables).
+// Uses FORMSPREE_FORM_ID from Vercel when set; otherwise the form the previous site used (xeolvgol).
 import { NextResponse } from 'next/server';
 import { cleanLead } from '../../lib/lead';
 
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   if (!lead.ok) return NextResponse.json({ ok: false, error: lead.error }, { status: lead.status });
   if (lead.spam) return NextResponse.json({ ok: true }); // quietly drop bot submissions
 
-  const id = process.env.FORMSPREE_FORM_ID;
+  const id = process.env.FORMSPREE_FORM_ID || 'xeolvgol';
   if (!id) return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
 
   const r = await fetch(`https://formspree.io/f/${encodeURIComponent(id)}`, {

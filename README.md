@@ -16,11 +16,11 @@ npm run build && npm start
 ```
 
 ## Go live on Vercel
-`vercel.json` turns off automatic Vercel deploys for the `nextjs-site` branch, so pushes here don't build on the old site's Vercel project. Remove that line (or point a new Vercel project at this branch) when you're ready to deploy.
+`vercel.json` sets the framework to Next.js (the Vercel project was set up for the old Vite site) and turns off deploys for the old `nextjs-site` branch. `main` deploys to production.
 
 1. Push this folder to a private GitHub repo.
 2. In Vercel: Add New > Project > import the repo (framework: Next.js, no settings to change).
-3. Environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms show "That didn't send".
+3. Optional environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms use `xeolvgol`, the form the previous site used.
 4. Deploy, check the preview link, then add the domain 4700gfx.org under Settings > Domains and update DNS as Vercel shows.
 
 ## Before launch
