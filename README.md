@@ -20,7 +20,7 @@ npm run build && npm start
 
 1. Push this folder to a private GitHub repo.
 2. In Vercel: Add New > Project > import the repo (framework: Next.js, no settings to change).
-3. Optional environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms use `xeolvgol`, the form the previous site used.
+3. Optional environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms use `mldrwalo`, the 4700 GFX site form.
 4. Deploy, check the preview link, then add the domain 4700gfx.org under Settings > Domains and update DNS as Vercel shows.
 
 ## Before launch
