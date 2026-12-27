@@ -1,0 +1,77 @@
+{
+ "404": {
+  "route": "/404",
+  "js": true,
+  "flip": false
+ },
+ "about": {
+  "route": "/about",
+  "js": true,
+  "flip": false
+ },
+ "audit": {
+  "route": "/audit",
+  "js": true,
+  "flip": false
+ },
+ "book": {
+  "route": "/book",
+  "js": true,
+  "flip": false
+ },
+ "case": {
+  "route": "/work/[slug]",
+  "js": true,
+  "flip": false
+ },
+ "checklist": {
+  "route": "/checklist",
+  "js": true,
+  "flip": false
+ },
+ "contact": {
+  "route": "/contact",
+  "js": false,
+  "flip": false
+ },
+ "index": {
+  "route": "/",
+  "js": true,
+  "flip": false
+ },
+ "insights": {
+  "route": "/insights",
+  "js": true,
+  "flip": false
+ },
+ "post": {
+  "route": "/insights/before-hiring-a-web-designer",
+  "js": true,
+  "flip": false
+ },
+ "pricing": {
+  "route": "/pricing",
+  "js": true,
+  "flip": false
+ },
+ "privacy": {
+  "route": "/privacy",
+  "js": true,
+  "flip": false
+ },
+ "services": {
+  "route": "/services",
+  "js": false,
+  "flip": false
+ },
+ "terms": {
+  "route": "/terms",
+  "js": true,
+  "flip": false
+ },
+ "work": {
+  "route": "/work",
+  "js": true,
+  "flip": true
+ }
+}

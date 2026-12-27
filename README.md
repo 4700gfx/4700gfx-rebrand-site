@@ -1,16 +1,27 @@
-# React + Vite
+# 4700gfx.org (Next.js)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The 4700 GFX Studios website, built from the approved Blueprint design (v6, approved Dec 25, 2026).
 
-Currently, two official plugins are available:
+## What's here
+- `app/` routes: `/`, `/work`, `/work/[slug]` (5 case studies), `/services`, `/pricing`, `/about`, `/audit`, `/book`, `/checklist`, `/contact`, `/insights`, `/insights/[slug]`, `/privacy`, `/terms`, plus a 404, `sitemap.xml`, `robots.txt`, icons and a sharing image.
+- `content/` each page's markup from the design. Case studies are pre-rendered at build so their text is in the HTML.
+- `public/assets/` the design's CSS (bp.css + pages.css as site.css) and shared script (bp.js as core.js); `public/js/pages/` each page's animation script; `public/js/lead.js` sends forms.
+- `app/api/lead` takes the audit, contact and checklist forms and passes them to Formspree, which emails them.
+- `tools/` regenerates `content/` and `public/` from the design folder (`build-from-design.sh <design dir> <app dir>`) and checks pages in headless Chrome.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run it
+```
+npm install
+npm run build && npm start
+```
 
-## React Compiler
+## Go live on Vercel
+`vercel.json` turns off automatic Vercel deploys for the `nextjs-site` branch, so pushes here don't build on the old site's Vercel project. Remove that line (or point a new Vercel project at this branch) when you're ready to deploy.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Push this folder to a private GitHub repo.
+2. In Vercel: Add New > Project > import the repo (framework: Next.js, no settings to change).
+3. Environment variable: `FORMSPREE_FORM_ID` = the id from your Formspree form URL (formspree.io/f/<id>). Without it the forms show "That didn't send".
+4. Deploy, check the preview link, then add the domain 4700gfx.org under Settings > Domains and update DNS as Vercel shows.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Before launch
+Fill or remove the dashed placeholders: origin story and founder photo (About), audit turnaround (Audit), Calendly link and call length (Book), real checklist pages (Checklist), business email and phone (Contact), final posts (Insights), legal text and dates (Privacy, Terms), the two "to add" case study details, the Scale payment plan (4 x $625 or 4 x $500), and the TikTok, Facebook and Threads links in the footer (Instagram points to @4700gfx). The legal name reads "4700 GFX Studios"; rebuild with `LEGAL_NAME="4700 GFX Studios LLC"` once the LLC is active.
