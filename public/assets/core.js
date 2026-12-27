@@ -252,6 +252,14 @@ if (A){
   const hg = $('#huge'); if (hg){ hg.innerHTML = hg.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' '); gsap.from('#huge .wd>span',{yPercent:100,opacity:0,duration:1.2,stagger:.025,ease:'expo.out',scrollTrigger:{trigger:hg,start:'top 98%'}}); }
   const bh = $('#bh'); if (bh) gsap.fromTo(bh,{scale:.86},{scale:1,ease:'none',scrollTrigger:{trigger:bh,start:'top bottom',end:'center 55%',scrub:true}});
   $$('.floor').forEach(f=>gsap.fromTo(f,{rotationX:72,transformPerspective:700},{rotationX:60,transformPerspective:700,ease:'none',scrollTrigger:{trigger:f.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  // inner page heads: the headline drifts up and fades and the glow sinks as the page scrolls on (tablet and up)
+  gsap.matchMedia().add('(min-width: 601px)', ()=>{
+    $$('.ph').forEach(ph=>{
+      const st = ()=>({trigger:ph, start:'top top', end:'bottom top', scrub:.6});
+      const h = ph.querySelector('h1'); if (h) gsap.to(h,{y:-70, opacity:.35, ease:'none', scrollTrigger:st()});
+      const g = ph.querySelector('.hglow'); if (g) gsap.to(g,{yPercent:35, ease:'none', scrollTrigger:st()});
+    });
+  });
   addEventListener('load', ()=>ScrollTrigger.refresh());
 }
 })();

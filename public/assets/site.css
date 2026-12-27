@@ -986,3 +986,61 @@ a.pill:hover{background:var(--s);color:var(--w);box-shadow:none}
 .skip{position:fixed;left:12px;top:12px;z-index:130;padding:12px 18px;border-radius:999px;background:var(--w);color:var(--ink);font:600 15px Rajdhani,sans-serif;letter-spacing:.04em;transform:translateY(-160%);transition:transform .3s var(--out)}
 .skip:focus{transform:none}
 main:focus{outline:0}
+
+/* ---------- finishing layer: one feedback language for every control ----------
+   hover (mouse only): hairlines brighten to teal, small lift, 150-300ms ease-out
+   press (all devices): a quick compress, so taps on phones and tablets register */
+a,button,summary,label,input,select,textarea{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.seg button,.segf span,.dgrid button,.top,.np,.mi,.pill,.notch img,.toc a,.fb a,.fi input,.fi select,.fi textarea,.srch input,.qa>button .pl2,.srow .pl{transition:transform .3s var(--out),background-color .3s var(--out),color .3s var(--out),box-shadow .3s var(--out),opacity .3s var(--out),background-size .4s var(--out)}
+.btn:active,.chip:active,.seg button:active,.dgrid button.av:active,.top:active,.np:active,a.pill:active{transform:scale(.96);transition-duration:.12s}
+.segf label:active span{transform:scale(.97);transition-duration:.12s}
+
+/* footer legal links get the same drawn underline as other text links */
+.fb a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px}
+.top .ar2{display:inline-block;transition:transform .4s var(--out)}
+
+@media (hover:hover) and (pointer:fine){
+  .btn.p:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 36px -14px rgba(122,146,153,.9)}
+  .btn.ink:hover{background:var(--s);color:var(--w);box-shadow:0 14px 30px -16px rgba(10,10,8,.7)}
+  .btn.ink:hover .ar{background:var(--w);color:var(--ink)}
+  .dark .btn.ink:hover,.btn.ink.dk:hover{background:var(--t)}
+  .chip:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px var(--t);background:rgba(122,146,153,.1)}
+  .paper .chip:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px var(--s);background:rgba(74,101,114,.07)}
+  .seg button:not([aria-pressed=true]):hover{opacity:1}
+  .segf label:hover input:not(:checked)+span{box-shadow:inset 0 0 0 1px var(--t);background:rgba(122,146,153,.08)}
+  .paper .segf label:hover input:not(:checked)+span{box-shadow:inset 0 0 0 1px var(--s);background:rgba(74,101,114,.06)}
+  .fi input:hover:not(:focus),.fi select:hover:not(:focus),.fi textarea:hover:not(:focus){box-shadow:inset 0 0 0 1px rgba(122,146,153,.6)}
+  .paper .fi input:hover:not(:focus),.paper .fi select:hover:not(:focus),.paper .fi textarea:hover:not(:focus),.srch input:hover:not(:focus){box-shadow:inset 0 0 0 1px rgba(10,10,8,.38)}
+  .dgrid button.av:hover{box-shadow:inset 0 0 0 1px var(--t);transform:translateY(-2px)}
+  .top:hover{color:var(--t)}
+  .top:hover .ar2{transform:translateY(-4px)}
+  .fb a:hover{color:var(--w);background-size:100% 1px}
+  .paper .fb a:hover{color:var(--ink)}
+  .notch:hover img{transform:scale(1.05);opacity:.92}
+  .toc a:not(.on):hover{opacity:.95;border-color:var(--t)}
+  .pill[href]:hover,.fits .pill:hover{background:var(--s);color:var(--w);box-shadow:none}
+  .qa:not(.open)>button:hover .pl2{transform:rotate(90deg)}
+  .mm a.mi:hover{color:var(--t)}
+}
+/* touch screens: no sticky hover lifts after a tap; the press state does the work */
+@media (hover:none){
+  .bx:hover,.vc:hover,a.card:hover,.res>div:hover,.pcard:hover,.thumbs a:hover,.reel a:hover,.tier:hover{transform:none}
+  .bx:active,.vc:active,a.card:active,.res>div:active,.pcard:active,.thumbs a:active,.reel a:active,.tier:active,.wk:active{transform:scale(.98);transition-duration:.15s}
+  .mm a.mi:active{color:var(--t)}
+  .srow>button:active h3,.qa>button:active{opacity:.7}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.chip:active,.seg button:active,.dgrid button.av:active,.top:active,.np:active,a.pill:active,.segf label:active span{transform:none}
+  .notch:hover img,.dgrid button.av:hover,.top:hover .ar2{transform:none}
+}
+@media (hover:hover) and (pointer:fine){
+  .cmp tbody tr th,.cmp tbody tr td{transition:background-color .25s var(--out)}
+  .cmp tbody tr:hover th,.cmp tbody tr:hover td{background-color:rgba(74,101,114,.06)}
+  .cmp tbody tr:hover td.hot{background-color:rgba(74,101,114,.13)}
+}
+/* galleries on tablets: two across; with three screens the first runs full width; phones stack */
+@media(max-width:900px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal figure:first-child:nth-last-child(odd){grid-column:1/-1}
+}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)}}
