@@ -108,7 +108,8 @@ for f in os.listdir(f'{app}/content'):
     s = s.replace('<span class="fill">Turnaround to confirm</span>', 'Within 1 to 3 business days of your request.')
     s = s.replace('<span class="fill">length</span>&nbsp;minutes', '30&nbsp;minutes')
     s = s.replace('Growth: 3 payments of $500', 'Growth: 3 milestone payments of $500')
-    s = re.sub(r'Scale: 4 (milestone )?payments of \$625', 'Scale: 4 milestone payments of $500', s)
+    s = re.sub(r'Scale: 4 (milestone )?payments of \$(625|500)\b(?!\+)', 'Scale: 4 milestone payments of $500+', s)   # his words Dec 27: "4 x 500+"
+    s = s.replace('<td>4 x $500</td>', '<td>4 x $500+</td>')
     assert '$625' not in s, f
     s = s.replace(' Scale payment plan amount to confirm. <span class="fill">4 x $625 or 4 x $500</span>', '')
     s = s.replace('<a class="soc na" href="#" aria-label="TikTok: link to add" title="TikTok: link to add">',
@@ -122,6 +123,8 @@ for f in os.listdir(f'{app}/content'):
     if '<main>' in s:
         s = '<a class="skip" href="#main">Skip to content</a>' + s.replace('<main>', '<main id="main" tabindex="-1">', 1)
     s = s.replace('class="stars" aria-label="5 out of 5"', 'class="stars" role="img" aria-label="5 out of 5"')
+    if f == 'post-restaurant.html':   # post grew from five checks to seven
+        s = s.replace('The free audit checks all five on a real phone', 'The free audit checks all seven on a real phone')
     if f == 'services.html':   # the design's tool-icon section closes one div too many; browsers drop it, React's hydration doesn't
         bad = '</small></span></div></div></div></div></div></div></div></section><section class="lead7'
         assert bad in s; s = s.replace(bad, '</small></span></div></div></div></div></div></div></section><section class="lead7')
@@ -133,14 +136,27 @@ for f in os.listdir(f'{app}/content'):
                     r'\1<img src="/img/founder.webp" alt="The founder of 4700 GFX Studios" width="900" height="900" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">', s, count=1, flags=re.S)
         assert s2 != s, 'founder photo block not found'; s = s2
     open(p, 'w').write(s)
+# he approved all draft copy on Dec 27 (6:27 PM ET): drop the draft markers
+for f in os.listdir(f'{app}/content'):
+    if not f.endswith('.html'): continue
+    p = f'{app}/content/{f}'; s = open(p).read()
+    for old in ['<span class="pill"><span class="fill">Draft for your review</span></span>', '<span class="pill"><span class="fill">Draft to review before launch</span></span>',
+                ' <span class="fill">Draft for your review</span>', '<span class="fill">Draft for your review</span>', ' <span class="fill">draft date</span>']:
+        s = s.replace(old, '')
+    s = s.replace('Last updated: January 1, 2027', 'Last updated: December 27, 2026')
+    s = re.sub(r'<p[^>]*><span class="fill">All seven posts are drafts for your review</span></p>', '', s)
+    s = s.replace('<div><small>Timeline</small><b><span class="fill">to add</span></b></div>', '')   # Brave Guidance build time not known yet
+    open(p, 'w').write(s)
 # the scheduler preview script has nothing left to draw once the real calendar is in
 if os.path.exists(f'{app}/public/js/pages/book.js'): os.remove(f'{app}/public/js/pages/book.js')
 cj = f'{app}/public/js/pages/case.js'
 s = open(cj).read()
 i = s.index('"brave": {'); j = s.index('}', i)
-seg = s[i:j].replace('"pkg": "[FILL]"', '"pkg": "Launch"').replace('"pages": "[FILL]"', '"pages": "Single page"').replace('"live": ""', '"live": "brave-guidance.com"')
+seg = s[i:j].replace('"time": "[FILL]"', '"time": "About 3 weeks"').replace('"pkg": "[FILL]"', '"pkg": "Launch"').replace('"pages": "[FILL]"', '"pages": "Single page"').replace('"live": ""', '"live": "brave-guidance.com"')
 assert '"live": "brave-guidance.com"' in seg
 open(cj, 'w').write(s[:i] + seg + s[j:])
+patch(f'{app}/public/js/pages/pricing.js', "(pv ? `per milestone, ${el.dataset.pn} milestone payments` : 'paid in full')",
+      "(pv ? `${el.dataset.plus==='1' ? 'starting price ' : ''}per milestone, ${el.dataset.pn} milestone payments` : 'paid in full')")
 if photo and not os.path.exists(f'{src}/img/founder.webp'):
     from PIL import Image
     Image.open(photo).convert('RGB').resize((900, 900), Image.LANCZOS).save(f'{app}/public/img/founder.webp', quality=82)
