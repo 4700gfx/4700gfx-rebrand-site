@@ -2,34 +2,6 @@
 
 const {G,RM,FINE,MOB,$,$$} = GFX;
 const A = G && !RM;
-/* hero intro: wireframes build into real sites */
-if (A){
-  const tl = gsap.timeline({defaults:{ease:'expo.out'},delay:.3});
-  tl.from('#nav .bar',{y:-90,opacity:0,duration:1.1},0)
-    .from('.hframe',{clipPath:'inset(6% 6% 6% 6% round 28px)',duration:1.6,ease:'expo.inOut'},0)
-    .from('.floor',{opacity:0,duration:1.6},.3)
-    .from('.hin h1 .ln>span',{yPercent:110,duration:1.3,stagger:.09},.35)
-    .from('.hin h1 .chip',{width:0,duration:1.2,ease:'expo.inOut'},.9)
-    .from('[data-hi]',{y:30,opacity:0.01,duration:1,stagger:.08},.6)
-    .from('.hero .xh, .coords',{opacity:0,scale:.4,duration:.8,stagger:.08},.8)
-    .from('.pnl',{y:60,opacity:0,duration:1.1,stagger:.12},.6)
-    .from('.pnl .wf i',{scaleX:0,transformOrigin:'0 50%',duration:.8,stagger:.03},.9)
-    .to('.pnl img',{clipPath:'inset(0 0 0% 0)',duration:1.3,stagger:.18,ease:'expo.inOut'},1.6)
-    .from('#panels .dim',{scaleX:0,opacity:0,duration:1},1.4);
-  if (!MOB()){
-    gsap.to('.p1',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-    gsap.to('.p2',{yPercent:-26,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-    gsap.to('.p3',{yPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  }
-  gsap.to('.hin h1',{yPercent:-12,opacity:.3,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  if (FINE) $('.hframe').addEventListener('pointermove', e=>{ const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5; $$('.pnl').forEach((p,i)=>gsap.to(p,{x:x*(14+i*10),y:y*(10+i*8),rotationY:x*6,rotationX:-y*4,transformPerspective:900,duration:1,ease:'power3'})); gsap.to('.hglow',{x:x*80,y:y*50,duration:1.4,ease:'power3'}); });
-  // headline chip cycles through client sites
-  const ch = $$('#ichip img'); let ci = 0;
-  setInterval(()=>{ const n = (ci+1)%ch.length; gsap.to(ch[ci],{opacity:0,duration:.6}); gsap.fromTo(ch[n],{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.8,ease:'expo.out'}); ci = n; }, 2600);
-  // phones: panels float gently since there is no cursor
-  if (!FINE) $$('.pnl').forEach((p,i)=>gsap.to(p,{y:i%2?-8:8,duration:2.6+i*.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.6}));
-} else $$('.pnl img').forEach(i=>i.style.clipPath='none');
-
 /* process: one scrubbed timeline */
 const H = $$('.stage h3'), PM = $$('.pm'), SC = $$('.sc'), ND = $$('.pnode'), pn = $('#pn');
 let cur = 0;
@@ -75,7 +47,7 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 function setPrices(mode){
   $$('#tiers .tier').forEach(el=>{
     const a = el.querySelector('.amt'), from = +a.dataset.v, pv = el.dataset.pv, to = mode==='plan' && pv ? +pv : +el.dataset.v;
-    a.dataset.v = to; el.querySelector('.pnote').textContent = mode==='plan' ? (pv ? `per payment, ${el.dataset.pn} payments` : 'paid in full') : (el.dataset.plus==='1' ? 'starting price, one-time' : 'one-time payment');
+    a.dataset.v = to; el.querySelector('.pnote').textContent = mode==='plan' ? (pv ? `per milestone, ${el.dataset.pn} milestone payments` : 'paid in full') : (el.dataset.plus==='1' ? 'starting price, one-time' : 'one-time payment');
     if (A && from!==to){ const o = {v:from}; gsap.to(o,{v:to,duration:.9,ease:'expo.out',onUpdate:()=>a.textContent = fmt(o.v)}); } else a.textContent = fmt(to);
   });
 }

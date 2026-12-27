@@ -21,7 +21,7 @@ function leave(href){
     .fromTo('#wipe img',{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:'power2.out'},'-=.25');
 }
 if (wipe){
-  if (A){ gsap.set(wipe,{display:'grid',clipPath:'inset(0 0 0% 0)'}); gsap.to('#wipe img',{opacity:0,duration:.25,delay:.1}); gsap.to(wipe,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut',delay:.15,onComplete:()=>gsap.set(wipe,{display:'none'})}); }
+  if (A){ if (document.documentElement.classList.contains('pre')) wipe.style.display = 'none'; else { gsap.set(wipe,{display:'grid',clipPath:'inset(0 0 0% 0)'}); gsap.to('#wipe img',{opacity:0,duration:.25,delay:.1}); gsap.to(wipe,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut',delay:.15,onComplete:()=>{ gsap.set(wipe,{display:'none'}); document.dispatchEvent(new Event('gfx:wiped')); }}); } }
   else wipe.style.display = 'none';
 }
 GFX.leave = leave;
@@ -31,19 +31,24 @@ addEventListener('pageshow', e=>{ if (e.persisted && wipe) wipe.style.display = 
 const nav = $('#nav'), mm = $('#mm'), mb = $('#mb');
 let lastY = 0;
 function onScroll(y){
-  if (nav && !nav.classList.contains('open')) nav.classList.toggle('up', y > lastY + 2 && y > 240);
+  if (nav && !nav.classList.contains('open')) nav.classList.toggle('up', y > lastY + 4 && y > 320);
+  if (nav) nav.classList.toggle('solid', y > 30);
   if (y < lastY - 2) nav && nav.classList.remove('up');
   lastY = y;
   const bar = $('#mbar'); if (bar) bar.classList.toggle('show', y > innerHeight*.5);
 }
 if (mm) mm.inert = true;   // closed menu stays out of the tab order and screen readers
 function setMenu(o){
-  mm.inert = !o;
+  if (mm) mm.inert = !o;
   nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); document.body.classList.toggle('lock', o);
   if (lenis) o ? lenis.stop() : lenis.start();
-  if (!A){ mm.style.height = o ? 'auto' : '0'; return; }
-  if (o){ gsap.to(mm,{height:'auto',duration:.7,ease:'expo.out'}); gsap.fromTo('#mm .mi, #mm .row',{y:30,opacity:0},{y:0,opacity:1,duration:.7,stagger:.04,ease:'expo.out',delay:.05}); }
-  else gsap.to(mm,{height:0,duration:.5,ease:'expo.inOut'});
+  if (!A){ mm.style.visibility = o ? 'visible' : 'hidden'; mm.style.clipPath = 'none'; return; }
+  gsap.killTweensOf(mm);
+  if (o){ gsap.set(mm,{visibility:'visible'}); gsap.fromTo(mm,{clipPath:'inset(0 0 100% 0 round 0 0 28px 28px)'},{clipPath:'inset(0 0 0% 0 round 0 0 0px 0px)',duration:.8,ease:'expo.inOut'});
+    gsap.fromTo('#mm .mtx>span',{yPercent:110},{yPercent:0,duration:.9,stagger:.05,ease:'expo.out',delay:.25});
+    gsap.fromTo('#mm .mi .gl, #mm .mi small',{scale:0,opacity:0},{scale:1,opacity:1,duration:.6,stagger:.05,ease:'back.out(2)',delay:.35});
+    gsap.fromTo('#mm .mfoot>*',{y:24,opacity:0},{y:0,opacity:1,duration:.7,stagger:.06,ease:'expo.out',delay:.5}); }
+  else gsap.to(mm,{clipPath:'inset(0 0 100% 0 round 0 0 28px 28px)',duration:.6,ease:'expo.inOut',onComplete:()=>gsap.set(mm,{visibility:'hidden'})});
 }
 if (mb) mb.addEventListener('click', ()=>setMenu(!nav.classList.contains('open')));
 addEventListener('keydown', e=>{ if (e.key === 'Escape' && nav && nav.classList.contains('open')){ setMenu(false); mb.focus(); } });
@@ -65,11 +70,10 @@ document.addEventListener('click', e=>{
     const t = document.querySelector(href); if (!t) return;
     if (nav && nav.classList.contains('open')) setMenu(false);
     if (lenis) lenis.scrollTo(t,{offset:-90,duration:1.3}); else t.scrollIntoView({behavior:RM?'auto':'smooth'});
-    if (t.hasAttribute('tabindex')) t.focus({preventScroll:true});
     return;
   }
   const here = location.pathname;
-  if (/^\/(?!\/|api\/)[^#]*(#.*)?$/.test(href) && !a.target && !e.metaKey && !e.ctrlKey){
+  if (/^\/(?!\/|api\/|guides\/[^#]*\.pdf)[^#]*(#.*)?$/.test(href) && !a.target && !e.metaKey && !e.ctrlKey){
     if (href.split('#')[0] === here && href.includes('#')) return;
     e.preventDefault(); if (nav && nav.classList.contains('open')) setMenu(false); leave(href);
   }
@@ -115,6 +119,7 @@ const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const rules = { name:v=>v.trim().length>1, email:emailOk, package:v=>!!v, details:v=>v.trim().length>=20, message:v=>v.trim().length>=10, phone:v=>v.replace(/\D/g,'').length>=10, site:v=>/\.[a-z]{2,}/i.test(v.trim()) };
 const fieldOf = fd => fd.querySelector('input,select,textarea');
 function check(fd){ const k = fd.dataset.req || fd.dataset.opt; const v = fieldOf(fd).value; const ok = rules[k] ? rules[k](v) : !!v.trim(); fd.classList.toggle('val', ok && v!==''); if (ok) fd.classList.remove('bad'); return ok; }
+GFX.check = check; GFX.rules = rules;
 $$('form[data-form]').forEach(f=>{
   const box = f.closest('[data-fbox]'), req = $$('[data-req]', f), bar = $('.fprog i', f), txt = $('.fpt', f), btn = $('button[type=submit]', f), msg = $('.fmsg', f);
   const progress = ()=>{ if (!bar) return; const n = req.filter(fd=>rules[fd.dataset.req](fieldOf(fd).value)).length; bar.style.transform = `scaleX(${n/req.length})`; txt.textContent = n===req.length ? 'Ready to send' : `${n} of ${req.length} required`; };
@@ -125,7 +130,7 @@ $$('form[data-form]').forEach(f=>{
     const bad = req.filter(fd=>!check(fd)); bad.forEach(fd=>fd.classList.add('bad'));
     if (bad.length){ if (msg) msg.textContent = bad.length===1 ? 'One detail still needs a look.' : `${bad.length} details still need a look.`; fieldOf(bad[0]).focus(); if (A) gsap.fromTo(f,{x:-8},{x:0,duration:.6,ease:'elastic.out(1,.3)'}); return; }
     if (msg) msg.textContent = ''; btn.classList.add('busy');
-    GFXLead.send(f, location.pathname.slice(1) || 'home').then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });
+    GFXLead.send(f, location.pathname.split('/').pop() || 'home').then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });
   });
   const again = box && $('[data-again]', box); if (again) again.addEventListener('click', ()=>{ box.classList.remove('ok'); f.reset(); $$('.fd',f).forEach(fd=>fd.classList.remove('val','bad')); progress(); });
   progress();
@@ -142,7 +147,7 @@ if (FINE && A){
   }
   $$('.mag').forEach(m=>{
     const xt = gsap.quickTo(m,'x',{duration:.6,ease:'elastic.out(1,.4)'}), yt = gsap.quickTo(m,'y',{duration:.6,ease:'elastic.out(1,.4)'});
-    m.addEventListener('pointermove', e=>{ const r = m.getBoundingClientRect(); xt((e.clientX-r.left-r.width/2)*.22); yt((e.clientY-r.top-r.height/2)*.3); });
+    m.addEventListener('pointermove', e=>{ const r = m.getBoundingClientRect(); xt((e.clientX-r.left-r.width/2)*.12); yt((e.clientY-r.top-r.height/2)*.16); });
     m.addEventListener('pointerleave', ()=>{ xt(0); yt(0); });
   });
 }
@@ -153,7 +158,7 @@ $$('.tick .tr, .reel .tr').forEach(tr=>{
   if (!A) return;
   const tw = gsap.to(tr,{xPercent:-50,ease:'none',duration:tr.closest('.reel')?60:38,repeat:-1});
   if (tr.closest('.reel') && FINE){ tr.addEventListener('pointerenter',()=>gsap.to(tw,{timeScale:.15,duration:.6})); tr.addEventListener('pointerleave',()=>gsap.to(tw,{timeScale:1,duration:.6})); }
-  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{ const v = s.getVelocity(); gsap.to(tw,{timeScale:v<0?-1:1,duration:.3,overwrite:true}); }});
+  ScrollTrigger.create({trigger:tr.parentElement,start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?tw.play():tw.pause(),onUpdate:s=>{ const v = s.getVelocity(); gsap.to(tw,{timeScale:v<0?-1:1,duration:.3,overwrite:true}); }});
 });
 
 /* statement words */
@@ -169,13 +174,7 @@ $$('[data-words]').forEach(el=>{
 function sweep(c){ if (!A) return; const sw = c.querySelector('.sweep'); if (sw) gsap.fromTo(sw,{yPercent:-110,opacity:1},{yPercent:260,opacity:0,duration:1.1,ease:'power2.inOut',overwrite:true}); }
 if (FINE && A){
   // 3D tilt and spotlight on project cards and price cards
-  $$('[data-tilt], .tier, .bx, .vc').forEach(el=>{
-    const strong = el.matches('[data-tilt]') ? .55 : .5;
-    const rx = gsap.quickTo(el,'rotationX',{duration:.8,ease:'power3'}), ry = gsap.quickTo(el,'rotationY',{duration:.8,ease:'power3'}), yy = gsap.quickTo(el,'y',{duration:.8,ease:'power3'});
-    gsap.set(el,{transformPerspective:1000}); el.style.transition = 'box-shadow .6s var(--out)';
-    el.addEventListener('pointermove', e=>{ const r = el.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height; ry((x-.5)*7*strong); rx(-(y-.5)*5*strong); yy(-6); const im = el.querySelector('.im'); if (im){ const q = im.getBoundingClientRect(); im.style.setProperty('--mx',(e.clientX-q.left)+'px'); im.style.setProperty('--my',(e.clientY-q.top)+'px'); } });
-    el.addEventListener('pointerleave', ()=>{ rx(0); ry(0); yy(0); });
-  });
+  $$('.wk').forEach(el=>el.addEventListener('pointermove', e=>{ const im = el.querySelector('.im'); if (!im) return; const q = im.getBoundingClientRect(); im.style.setProperty('--mx',(e.clientX-q.left)+'px'); im.style.setProperty('--my',(e.clientY-q.top)+'px'); }, {passive:true}));
   $$('.wk').forEach(c=>c.addEventListener('pointerenter', ()=>sweep(c)));
   // floating screenshot that follows the cursor over closed service rows
   const rows = $$('.srow');
@@ -219,20 +218,8 @@ if (mos){
 
 /* shared motion */
 if (A){
-  // page head intro
-  const ph = $('.ph');
-  if (ph){
-    const tl = gsap.timeline({defaults:{ease:'expo.out'},delay:.35});
-    tl.from('.ph h1 .ln>span',{yPercent:110,duration:1.2,stagger:.08},0)
-      .from('.ph [data-in]',{y:28,opacity:0,duration:1,stagger:.07},.25)
-      .from('.ph .meta i',{scaleX:0,duration:1.4},.1)
-      .from('.ph .xh',{scale:0,rotation:90,duration:.9,stagger:.1},.3)
-      .from('#nav .bar',{y:-90,opacity:0,duration:1.1},0);
-  }
-  $$('.phimg img[data-par], [data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:.8}}));
+  $$('[data-par]').forEach(im=>gsap.fromTo(im,{yPercent:-4,scale:1.08},{yPercent:4,scale:1.08,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:.8}}));
   // headings with masks
-  $$('h2, h3.hx').forEach(h=>{ const l = h.querySelectorAll('.ln>span'); if (l.length && !h.closest('.ph')) gsap.from(l,{yPercent:110,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%'}}); });
-  $$('[data-meta]').forEach(m=>{ if (m.closest('.ph')) return; gsap.from(m.children,{y:14,opacity:0,duration:.8,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 92%'}}); gsap.from(m.querySelector('i'),{scaleX:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 92%'}}); });
   $$('.selx .fr').forEach(f=>{ gsap.from(f,{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 85%'}}); gsap.from(f.querySelectorAll('i,em'),{scale:0,opacity:0,duration:.5,stagger:.06,ease:'back.out(3)',delay:.7,scrollTrigger:{trigger:f,start:'top 85%'}}); });
   $$('[data-rv]').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
   $$('[data-st]').forEach(el=>gsap.from(el.children,{y:50,opacity:0,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
@@ -249,9 +236,9 @@ if (A){
   });
   // screenshots unroll when they enter
   $$('.srow .shot, .bx.img, .gal figure, .shotf .vp').forEach(el=>gsap.from(el,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 90%'}}));
-  const hg = $('#huge'); if (hg){ hg.innerHTML = hg.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' '); gsap.from('#huge .wd>span',{yPercent:100,opacity:0,duration:1.2,stagger:.025,ease:'expo.out',scrollTrigger:{trigger:hg,start:'top 98%'}}); }
-  const bh = $('#bh'); if (bh) gsap.fromTo(bh,{scale:.86},{scale:1,ease:'none',scrollTrigger:{trigger:bh,start:'top bottom',end:'center 55%',scrub:true}});
-  $$('.floor').forEach(f=>gsap.fromTo(f,{rotationX:72,transformPerspective:700},{rotationX:60,transformPerspective:700,ease:'none',scrollTrigger:{trigger:f.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  const hg = $('#huge'); if (hg){ hg.innerHTML = [...hg.textContent].map(c=>c===' '?' ':`<span>${c}</span>`).join(''); gsap.from('#huge span',{yPercent:100,opacity:0,duration:1.2,stagger:.025,ease:'expo.out',scrollTrigger:{trigger:hg,start:'top 98%'}}); }
+  
+  
   addEventListener('load', ()=>ScrollTrigger.refresh());
 }
 })();

@@ -1,40 +1,64 @@
-# Converts the approved static design (website-redesign/site-v6, "Blueprint", approved Dec 25, 2026) into content for the Next.js app.
-# Usage: python3 -I convert.py <design site dir> <next app dir>
+# Converts the approved static design (website-redesign/site-v7, Blueprint + polish pass, approved Dec 27, 2026)
+# into content for the Next.js app, then fills in the site details Shekelton gave on Dec 27.
+# Usage: python3 -I convert.py <design site dir> <next app dir> [founder photo]
 import re, sys, os, shutil, json
 src, app = sys.argv[1], sys.argv[2]
+photo = sys.argv[3] if len(sys.argv) > 3 else None
 POST = 'before-hiring-a-web-designer'
 ROUTES = {'index': '/', 'about': '/about', 'audit': '/audit', 'book': '/book', 'checklist': '/checklist',
           'contact': '/contact', 'insights': '/insights', 'post': '/insights/' + POST, 'pricing': '/pricing',
-          'privacy': '/privacy', 'services': '/services', 'terms': '/terms', 'work': '/work', '404': '/404'}
+          'privacy': '/privacy', 'services': '/services', 'terms': '/terms', 'work': '/work', '404': '/404',
+          'post-enterprises': '/insights/4700-enterprises-seo-results', 'post-five-seconds': '/insights/what-you-do-in-five-seconds',
+          'post-nail-canvas': '/insights/nail-canvas-online-booking', 'post-restaurant': '/insights/restaurant-website-checks',
+          'post-template-costs': '/insights/what-templates-cost-later', 'post-web-words': '/insights/domain-hosting-seo-explained',
+          'guides': '/guides', 'plan': '/guides/plan', 'setup': '/guides/setup', 'trends': '/guides/trends'}
+
+# ---- details from Shekelton (Dec 27, 1:17 PM ET) ----
+CALENDLY = 'https://calendly.com/4700gfx/4700-gfx-discovery-maintenance-kick-off-call'
+EMAIL = '4700gfx@gmail.com'
+TIKTOK = 'https://www.tiktok.com/@4700gfx'
+THREADS = 'https://www.threads.com/@4700gfx'
+LEGAL_NAME = os.environ.get('LEGAL_NAME', '4700 GFX Studios')   # "4700 GFX Studios LLC" once Sunbiz shows the LLC
 
 def fix_links(s):
     s = s.replace('case.html#', '/work/')
     s = re.sub(r'\bcase\.html\b', '/work/nail-canvas', s)
-    s = re.sub(r'\b(' + '|'.join(ROUTES) + r')\.html', lambda m: ROUTES[m.group(1)], s)
+    s = re.sub(r'\b(' + '|'.join(sorted(ROUTES, key=len, reverse=True)) + r')\.html', lambda m: ROUTES[m.group(1)], s)
     s = re.sub(r'(["\'`(])img/', r'\1/img/', s)
+    s = re.sub(r'(["\'`(])guides/([A-Za-z0-9-]+\.pdf)', r'\1/guides/\2', s)
     s = re.sub(r'(["\'])assets/', r'\1/assets/', s)
     return s
 
-def patch(path, old, new):
-    s = open(path).read(); assert old in s, (path, old[:70]); open(path, 'w').write(s.replace(old, new, 1))
+def patch(path, old, new, required=True):
+    s = open(path).read()
+    if old not in s:
+        assert not required, (path, old[:80]); return False
+    open(path, 'w').write(s.replace(old, new)); return True
 
-for d in ['content', 'public/js/pages', 'public/assets']:
+for d in ['content', 'public/js/pages', 'public/assets', 'public/guides']:
     shutil.rmtree(f'{app}/{d}', ignore_errors=True); os.makedirs(f'{app}/{d}')
 shutil.rmtree(f'{app}/public/img', ignore_errors=True)
 shutil.copytree(f'{src}/img', f'{app}/public/img')
-LEGAL_NAME = os.environ.get('LEGAL_NAME', '4700 GFX Studios')   # set to "4700 GFX Studios LLC" once Sunbiz shows the LLC
-manifest = {}
+for f in os.listdir(f'{src}/guides'):
+    shutil.copy(f'{src}/guides/{f}', f'{app}/public/guides/{f}')
+
+manifest, head_js, pre_js = {}, set(), set()
 for f in sorted(os.listdir(src)):
     if not f.endswith('.html'): continue
     name = f[:-5]
     s = open(f'{src}/{f}').read()
-    body = s[s.find('>', s.find('<body')) + 1: s.rfind('</body>')]
-    scripts = []
+    bstart = s.find('>', s.find('<body')) + 1
+    for m in re.finditer(r'<script([^>]*)>(.*?)</script>', s[:bstart], re.S):
+        if 'src=' not in m.group(1): head_js.add(m.group(2).strip())
+    body = s[bstart: s.rfind('</body>')]
+    first_src = re.search(r'<script[^>]*src=', body)
+    cut = first_src.start() if first_src else len(body)
+    inline_pre, scripts = [], []
     def take(m):
         tag, code = m.group(1), m.group(2)
         if 'src=' in tag: return ''
         if 'type="module"' in tag and 'claude?.hot' in code: return ''   # claude.ai preview helper
-        scripts.append(code); return ''
+        (inline_pre if m.start() < cut else scripts).append(code); return ''
     body = re.sub(r'<script([^>]*)>(.*?)</script>', take, body, flags=re.S)
     body = fix_links(body).replace('4700 GFX Studios LLC', LEGAL_NAME)
     if LEGAL_NAME == '4700 GFX Studios':
@@ -47,27 +71,78 @@ for f in sorted(os.listdir(src)):
         js = js.replace(old, "let key = (document.getElementById('gfx-page')||{}).dataset?.slug || location.hash.slice(1); if (!P[key]) key = 'nail-canvas';")
         js = js.replace("addEventListener('hashchange', ()=>{ if (P[location.hash.slice(1)]) location.reload(); });", '')
     open(f'{app}/content/{name}.html', 'w').write(body.strip() + '\n')
+    if inline_pre: pre_js.add('\n;\n'.join(fix_links(x) for x in inline_pre))
     if js.strip(): open(f'{app}/public/js/pages/{name}.js', 'w').write(js)
     manifest[name] = {'route': ROUTES.get(name, '/work/[slug]'), 'js': bool(js.strip()), 'flip': 'Flip.min.js' in s}
-css = '\n'.join(open(f'{src}/assets/{c}').read() for c in ['bp.css', 'pages.css'])
+assert len(head_js) <= 1 and len(pre_js) == 1, 'pages carry different inline scripts'
+open(f'{app}/content/tints.js', 'w').write(pre_js.pop())
+open(f'{app}/content/head.js', 'w').write(head_js.pop() if head_js else '')
+css = '\n'.join(open(f'{src}/assets/{c}').read() for c in ['bp.css', 'pages.css', 'v7.css'])
 open(f'{app}/public/assets/site.css', 'w').write(fix_links(css))
 open(f'{app}/public/assets/core.js', 'w').write(fix_links(open(f'{src}/assets/bp.js').read()))
-json.dump(manifest, open(f'{app}/content/manifest.json', 'w'), indent=1)
+open(f'{app}/public/assets/v7.js', 'w').write(fix_links(open(f'{src}/assets/v7.js').read()))
 
 # ---- build patches: clean URLs for the page wipe, and real form sending ----
 core = f'{app}/public/assets/core.js'
 patch(core, "const here = location.pathname.split('/').pop() || '/';\n  if (/^[a-z0-9-]+\\.html(#.*)?$/i.test(href) && !a.target && !e.metaKey && !e.ctrlKey){",
-      "const here = location.pathname;\n  if (/^\\/(?!\\/|api\\/)[^#]*(#.*)?$/.test(href) && !a.target && !e.metaKey && !e.ctrlKey){")
+      "const here = location.pathname;\n  if (/^\\/(?!\\/|api\\/|guides\\/[^#]*\\.pdf)[^#]*(#.*)?$/.test(href) && !a.target && !e.metaKey && !e.ctrlKey){")
 patch(core, "if (msg) msg.textContent = ''; btn.classList.add('busy');\n    setTimeout(()=>{ btn.classList.remove('busy'); box.classList.add('ok'); if (G) ScrollTrigger.refresh(); }, 1100);",
-      "if (msg) msg.textContent = ''; btn.classList.add('busy');\n    GFXLead.send(f, location.pathname.slice(1) || 'home').then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });")
-print(json.dumps(manifest))
+      "if (msg) msg.textContent = ''; btn.classList.add('busy');\n    GFXLead.send(f, location.pathname.split('/').pop() || 'home').then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });")
 
-# ---- speed: start the hero copy at 1% opacity instead of 0 so the browser counts it as painted (same look) ----
-patch(f'{app}/public/js/pages/index.js', ".from('[data-hi]',{y:30,opacity:0,", ".from('[data-hi]',{y:30,opacity:0.01,")
-# ---- footer: the Instagram account is @4700gfx; the other social links stay "#" until he gives the handles ----
+# ---- accessibility fixes carried over from main (commit 4ad4036): skip link, closed menu out of the tab order, Escape closes it ----
+patch(core, "function setMenu(o){\n", "if (mm) mm.inert = true;   // closed menu stays out of the tab order and screen readers\nfunction setMenu(o){\n  if (mm) mm.inert = !o;\n", required=False)
+patch(core, "if (mb) mb.addEventListener('click', ()=>setMenu(!nav.classList.contains('open')));\n",
+      "if (mb) mb.addEventListener('click', ()=>setMenu(!nav.classList.contains('open')));\naddEventListener('keydown', e=>{ if (e.key === 'Escape' && nav && nav.classList.contains('open')){ setMenu(false); mb.focus(); } });\n", required=False)
+open(f'{app}/public/assets/site.css', 'a').write("\n.skip{position:fixed;left:12px;top:12px;z-index:130;padding:12px 18px;border-radius:999px;background:var(--w);color:#0A0A08;font:600 15px Rajdhani,sans-serif;letter-spacing:.04em;transform:translateY(-160%);transition:transform .3s var(--out)}\n.skip:focus{transform:none}\nmain:focus{outline:0}\n")
+
+# ---- site details ----
+mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+CAL_EMBED = (f'<div class="cal card" id="cal" data-rv style="display:block;padding:0;overflow:hidden">'
+             f'<div class="calendly-inline-widget" data-url="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=16160f&amp;text_color=e8e8e8&amp;primary_color=7a9299" style="min-width:300px;height:720px"></div>'
+             f'<p class="calnote" style="padding:14px 18px">Calendar not loading? <a class="tl" href="{CALENDLY}" target="_blank" rel="noopener">Open it on Calendly</a></p></div>')
 for f in os.listdir(f'{app}/content'):
-    p = f'{app}/content/{f}'
-    if f.endswith('.html'):
-        s = open(p).read().replace('<a href="#">Instagram</a>', '<a href="https://www.instagram.com/4700gfx/" rel="noopener" target="_blank">Instagram</a>')
-        open(p, 'w').write(s)
-print('speed + footer patches applied')
+    if not f.endswith('.html'): continue
+    p = f'{app}/content/{f}'; s = open(p).read()
+    s = s.replace('<span class="fill">Business email to add</span>', mail)
+    s = s.replace('within 2 business days', 'within 1 to 3 business days')
+    s = s.replace('<span class="fill">Turnaround to confirm</span>', 'Within 1 to 3 business days of your request.')
+    s = s.replace('<span class="fill">length</span>&nbsp;minutes', '30&nbsp;minutes')
+    s = s.replace('Growth: 3 payments of $500', 'Growth: 3 milestone payments of $500')
+    s = re.sub(r'Scale: 4 (milestone )?payments of \$625', 'Scale: 4 milestone payments of $500', s)
+    assert '$625' not in s, f
+    s = s.replace(' Scale payment plan amount to confirm. <span class="fill">4 x $625 or 4 x $500</span>', '')
+    s = s.replace('<a class="soc na" href="#" aria-label="TikTok: link to add" title="TikTok: link to add">',
+                  f'<a class="soc" href="{TIKTOK}" target="_blank" rel="noopener" aria-label="4700 GFX on TikTok">')
+    s = s.replace('<a class="soc na" href="#" aria-label="Threads: link to add" title="Threads: link to add">',
+                  f'<a class="soc" href="{THREADS}" target="_blank" rel="noopener" aria-label="4700 GFX on Threads">')
+    s = re.sub(r'<a class="soc na" href="#" aria-label="Facebook: link to add" title="Facebook: link to add">.*?</a>', '', s, flags=re.S)  # no Facebook page given
+    s = re.sub(r'<a href="#"([^>]*)>TikTok</a>', f'<a href="{TIKTOK}" target="_blank" rel="noopener"\\1>TikTok</a>', s)
+    s = re.sub(r'<a href="#"([^>]*)>Threads</a>', f'<a href="{THREADS}" target="_blank" rel="noopener"\\1>Threads</a>', s)
+    s = re.sub(r'<a href="#"[^>]*>Facebook</a>', '', s)
+    if '<main>' in s:
+        s = '<a class="skip" href="#main">Skip to content</a>' + s.replace('<main>', '<main id="main" tabindex="-1">', 1)
+    s = s.replace('class="stars" aria-label="5 out of 5"', 'class="stars" role="img" aria-label="5 out of 5"')
+    if f == 'services.html':   # the design's tool-icon section closes one div too many; browsers drop it, React's hydration doesn't
+        bad = '</small></span></div></div></div></div></div></div></div></section><section class="lead7'
+        assert bad in s; s = s.replace(bad, '</small></span></div></div></div></div></div></div></section><section class="lead7')
+    if f == 'book.html':
+        s2 = re.sub(r'<div class="cal card" id="cal" data-rv>.*?<p class="calnote">.*?</p>\s*</div>', CAL_EMBED, s, count=1, flags=re.S)
+        assert s2 != s, 'scheduler not found'; s = s2
+    if f == 'about.html' and photo and 'founder.webp' not in s:
+        s2 = re.sub(r'(<div class="found" data-clip>(?:<span class="cnr c\d"></span>)+)<div>.*?Founder photo.*?</p></div>',
+                    r'\1<img src="/img/founder.webp" alt="The founder of 4700 GFX Studios" width="900" height="900" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">', s, count=1, flags=re.S)
+        assert s2 != s, 'founder photo block not found'; s = s2
+    open(p, 'w').write(s)
+# the scheduler preview script has nothing left to draw once the real calendar is in
+if os.path.exists(f'{app}/public/js/pages/book.js'): os.remove(f'{app}/public/js/pages/book.js')
+cj = f'{app}/public/js/pages/case.js'
+s = open(cj).read()
+i = s.index('"brave": {'); j = s.index('}', i)
+seg = s[i:j].replace('"pkg": "[FILL]"', '"pkg": "Launch"').replace('"pages": "[FILL]"', '"pages": "Single page"').replace('"live": ""', '"live": "brave-guidance.com"')
+assert '"live": "brave-guidance.com"' in seg
+open(cj, 'w').write(s[:i] + seg + s[j:])
+if photo and not os.path.exists(f'{src}/img/founder.webp'):
+    from PIL import Image
+    Image.open(photo).convert('RGB').resize((900, 900), Image.LANCZOS).save(f'{app}/public/img/founder.webp', quality=82)
+json.dump(manifest, open(f'{app}/content/manifest.json', 'w'), indent=1)
+print(json.dumps(manifest))

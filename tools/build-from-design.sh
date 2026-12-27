@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Regenerates the Next.js content from the approved design folder. Usage: build-from-design.sh <design site dir> <next app dir>
+# Regenerates the Next.js content from the approved design folder. Usage: build-from-design.sh <design site dir> <next app dir> [founder photo]
 set -euo pipefail
 T="$(cd "$(dirname "$0")" && pwd)"
-python3 -I "$T/convert.py" "$1" "$2"
+python3 -I "$T/convert.py" "$1" "$2" ${3:-}
 node "$T/prerender-case.mjs" "$2"
 python3 -I -c "
 from PIL import Image; import sys

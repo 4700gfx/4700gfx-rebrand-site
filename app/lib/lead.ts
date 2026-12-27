@@ -1,4 +1,4 @@
-export const KINDS = ['audit', 'checklist', 'checklist-footer', 'contact', 'book', 'home'] as const;
+export const KINDS = ['audit', 'checklist', 'checklist-footer', 'contact', 'book', 'home', 'guides', 'plan', 'setup', 'trends'] as const;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Clean =

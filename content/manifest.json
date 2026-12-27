@@ -34,6 +34,11 @@
   "js": false,
   "flip": false
  },
+ "guides": {
+  "route": "/guides",
+  "js": true,
+  "flip": false
+ },
  "index": {
   "route": "/",
   "js": true,
@@ -41,6 +46,41 @@
  },
  "insights": {
   "route": "/insights",
+  "js": true,
+  "flip": false
+ },
+ "plan": {
+  "route": "/guides/plan",
+  "js": true,
+  "flip": false
+ },
+ "post-enterprises": {
+  "route": "/insights/4700-enterprises-seo-results",
+  "js": true,
+  "flip": false
+ },
+ "post-five-seconds": {
+  "route": "/insights/what-you-do-in-five-seconds",
+  "js": true,
+  "flip": false
+ },
+ "post-nail-canvas": {
+  "route": "/insights/nail-canvas-online-booking",
+  "js": true,
+  "flip": false
+ },
+ "post-restaurant": {
+  "route": "/insights/restaurant-website-checks",
+  "js": true,
+  "flip": false
+ },
+ "post-template-costs": {
+  "route": "/insights/what-templates-cost-later",
+  "js": true,
+  "flip": false
+ },
+ "post-web-words": {
+  "route": "/insights/domain-hosting-seo-explained",
   "js": true,
   "flip": false
  },
@@ -64,8 +104,18 @@
   "js": false,
   "flip": false
  },
+ "setup": {
+  "route": "/guides/setup",
+  "js": true,
+  "flip": false
+ },
  "terms": {
   "route": "/terms",
+  "js": true,
+  "flip": false
+ },
+ "trends": {
+  "route": "/guides/trends",
   "js": true,
   "flip": false
  },
