@@ -1627,3 +1627,9 @@ html.pre body{overflow:hidden}
 .skip{position:fixed;left:12px;top:12px;z-index:130;padding:12px 18px;border-radius:999px;background:var(--w);color:#0A0A08;font:600 15px Rajdhani,sans-serif;letter-spacing:.04em;transform:translateY(-160%);transition:transform .3s var(--out)}
 .skip:focus{transform:none}
 main:focus{outline:0}
+
+.cal.calbox{display:block;padding:0;overflow:hidden}
+.calbox .calendly-inline-widget{width:100%;min-width:0;height:700px;transition:height .35s var(--out)}
+.calbox .calendly-inline-widget iframe{width:100%!important;height:100%!important;display:block}
+.calbox .calnote{padding:14px 18px;margin:0}
+@media (max-width:760px){.cal.calbox{margin-inline:calc(var(--pad)*-1 + 6px)}.calbox .calendly-inline-widget{height:760px}}

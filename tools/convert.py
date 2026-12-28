@@ -97,9 +97,21 @@ open(f'{app}/public/assets/site.css', 'a').write("\n.skip{position:fixed;left:12
 
 # ---- site details ----
 mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
-CAL_EMBED = (f'<div class="cal card" id="cal" data-rv style="display:block;padding:0;overflow:hidden">'
-             f'<div class="calendly-inline-widget" data-url="{CALENDLY}?hide_gdpr_banner=1&amp;background_color=16160f&amp;text_color=e8e8e8&amp;primary_color=7a9299" style="min-width:300px;height:720px"></div>'
-             f'<p class="calnote" style="padding:14px 18px">Calendar not loading? <a class="tl" href="{CALENDLY}" target="_blank" rel="noopener">Open it on Calendly</a></p></div>')
+CAL_EMBED = (f'<div class="cal card calbox" id="cal" data-rv>'
+             f'<div class="calendly-inline-widget" data-resize="true" data-url="{CALENDLY}?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;background_color=16160f&amp;text_color=e8e8e8&amp;primary_color=7a9299"></div>'
+             f'<p class="calnote">Calendar not loading? <a class="tl" href="{CALENDLY}" target="_blank" rel="noopener">Open it on Calendly</a></p></div>')
+# the calendar grows to fit what Calendly shows, so phones get no inner scroll box
+open(f'{app}/public/assets/site.css', 'a').write(
+    "\n.cal.calbox{display:block;padding:0;overflow:hidden}\n.calbox .calendly-inline-widget{width:100%;min-width:0;height:700px;transition:height .35s var(--out)}\n.calbox .calendly-inline-widget iframe{width:100%!important;height:100%!important;display:block}\n.calbox .calnote{padding:14px 18px;margin:0}\n"
+    "@media (max-width:760px){.cal.calbox{margin-inline:calc(var(--pad)*-1 + 6px)}.calbox .calendly-inline-widget{height:760px}}\n")
+open(f'{app}/public/js/calendly-fit.js', 'w').write(
+    "// Sizes the Calendly calendar on /book to the height Calendly reports, so it fits any screen without a scroll box inside it.\n"
+    "addEventListener('message', e => {\n"
+    "  if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.page_height') return;\n"
+    "  const h = parseInt(e.data.payload && e.data.payload.height, 10);\n"
+    "  const box = document.querySelector('.calbox .calendly-inline-widget');\n"
+    "  if (box && h > 300 && h < 3000) { box.style.height = h + 'px'; if (window.ScrollTrigger) ScrollTrigger.refresh(); }\n"
+    "});\n")
 for f in os.listdir(f'{app}/content'):
     if not f.endswith('.html'): continue
     p = f'{app}/content/{f}'; s = open(p).read()

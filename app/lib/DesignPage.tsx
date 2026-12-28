@@ -20,6 +20,7 @@ export default function DesignPage({ name, slug, script }: { name: string; slug?
       <script src="/js/lead.js" defer />
       <script src="/assets/core.js" defer />
       <script src="/assets/v7.js" defer />
+      {name === 'book' && <script src="/js/calendly-fit.js" defer />}
       {name === 'book' && <script src="https://assets.calendly.com/assets/external/widget.js" async />}
       {has(pageJs) && <script src={pageJs} defer />}
     </>
