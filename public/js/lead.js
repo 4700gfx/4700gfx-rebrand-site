@@ -19,8 +19,12 @@ window.GFXLead = {
   },
   async send(form, kind){
     try {
+      // Add where the visitor came from (UTM tags or referrer), so each lead email names its source.
+      const src = (window.GFXTrack && window.GFXTrack.source()) || {};
+      const fields = Object.assign(this.collect(form), src);
       const r = await fetch('/api/lead', { method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ kind, page: location.pathname, fields: this.collect(form) }) });
+        body: JSON.stringify({ kind, page: location.pathname, fields }) });
+      if (r.ok && window.GFXTrack) window.GFXTrack.lead(kind);
       return r.ok;
     } catch { return false; }
   }

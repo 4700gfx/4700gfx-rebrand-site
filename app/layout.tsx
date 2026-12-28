@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import fs from 'fs';
 import path from 'path';
 import { SITE } from './lib/pages';
+import Tracking from './lib/Tracking';
 
 // Shows the first-visit preloader, from the approved design (skipped for reduced motion and later visits).
 const preload = fs.readFileSync(path.join(process.cwd(), 'content', 'head.js'), 'utf8');
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" />
+        <Tracking />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>
       <body>{children}</body>
