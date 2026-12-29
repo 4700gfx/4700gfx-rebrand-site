@@ -28,8 +28,8 @@ function preloader(){
   (function tick(now){
     const el = now - t0;
     const real = loaded()*.7 + (document.fonts && document.fonts.status==='loaded' ? .15 : 0) + (document.readyState==='complete' ? .15 : 0);
-    target = Math.max(target, Math.min(real, el/800));
-    if (el > 1200 || (skip && el > 250)) target = 1;
+    target = Math.max(target, Math.min(real, el/650));
+    if (el > 900 || (skip && el > 250)) target = 1;
     prog += (target - prog) * (skip ? .3 : .14);
     if (target >= 1 && prog > .993) prog = 1;
     pct.textContent = Math.round(prog*100);
