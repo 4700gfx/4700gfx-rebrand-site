@@ -1,1 +1,1 @@
-try{if(!sessionStorage.getItem('gfx7pre')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre')}catch(e){}
+try{if(location.pathname==='/'&&!sessionStorage.getItem('gfx7pre')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre')}catch(e){}

@@ -130,7 +130,7 @@ $$('form[data-form]').forEach(f=>{
     const bad = req.filter(fd=>!check(fd)); bad.forEach(fd=>fd.classList.add('bad'));
     if (bad.length){ if (msg) msg.textContent = bad.length===1 ? 'One detail still needs a look.' : `${bad.length} details still need a look.`; fieldOf(bad[0]).focus(); if (A) gsap.fromTo(f,{x:-8},{x:0,duration:.6,ease:'elastic.out(1,.3)'}); return; }
     if (msg) msg.textContent = ''; btn.classList.add('busy');
-    GFXLead.send(f, location.pathname.split('/').pop() || 'home').then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });
+    GFXLead.send(f, f.dataset.kind || GFXLead.kind()).then(ok=>{ btn.classList.remove('busy'); if (!ok){ if (msg) msg.textContent = GFXLead.fail; return; } box.classList.add('ok'); if (G) ScrollTrigger.refresh(); });
   });
   const again = box && $('[data-again]', box); if (again) again.addEventListener('click', ()=>{ box.classList.remove('ok'); f.reset(); $$('.fd',f).forEach(fd=>fd.classList.remove('val','bad')); progress(); });
   progress();

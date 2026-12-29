@@ -7,6 +7,7 @@ The 4700 GFX Studios website, built from the approved Blueprint design (v6, appr
 - `content/` each page's markup from the design. Case studies are pre-rendered at build so their text is in the HTML.
 - `public/assets/` the design's CSS (bp.css + pages.css as site.css) and shared script (bp.js as core.js); `public/js/pages/` each page's animation script; `public/js/lead.js` sends forms.
 - `app/api/lead` takes the audit, contact and checklist forms and passes them to Formspree, which emails them.
+- `public/img/s/` and `public/img/g/s/` hold 720px copies of each image for phones; `python3 tools/phone-images.py` remakes them after an image changes.
 - `tools/` regenerates `content/` and `public/` from the design folder (`build-from-design.sh <design dir> <app dir>`) and checks pages in headless Chrome.
 
 ## Run it

@@ -4,9 +4,17 @@ import path from 'path';
 
 const has = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
 
+// Gives each site image a 720px version for phones, so small screens skip the full 1280px file.
+const IMG = /<img((?:(?!srcset)[^>])*?) src="\/img\/(g\/)?([a-z0-9-]+)\.webp"/g;
+const SIZES = '(max-width: 600px) 60vw, (max-width: 1100px) 90vw, 1280px';
+function responsive(html: string) {
+  return html.replace(IMG, (m, pre: string, g = '', n: string) =>
+    has(`img/${g}s/${n}.webp`) ? `<img${pre} src="/img/${g}${n}.webp" srcset="/img/${g}s/${n}.webp 720w, /img/${g}${n}.webp 1280w" sizes="${SIZES}"` : m);
+}
+
 // Renders one page of the approved Blueprint design: its markup, the shared styles and its scripts, in the order the design runs them.
 export default function DesignPage({ name, slug, script }: { name: string; slug?: string; script?: string }) {
-  const html = content(name);
+  const html = responsive(content(name));
   const tints = fs.readFileSync(path.join(process.cwd(), 'content', 'tints.js'), 'utf8');
   const pageJs = `/js/pages/${script ?? name}.js`;
   const flip = (script ?? name) === 'work';

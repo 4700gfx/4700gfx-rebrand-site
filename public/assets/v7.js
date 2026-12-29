@@ -28,9 +28,9 @@ function preloader(){
   (function tick(now){
     const el = now - t0;
     const real = loaded()*.7 + (document.fonts && document.fonts.status==='loaded' ? .15 : 0) + (document.readyState==='complete' ? .15 : 0);
-    target = Math.max(target, Math.min(real, el/1900));
-    if (el > 4200 || (skip && el > 350)) target = 1;
-    prog += (target - prog) * (skip ? .3 : .09);
+    target = Math.max(target, Math.min(real, el/800));
+    if (el > 1200 || (skip && el > 250)) target = 1;
+    prog += (target - prog) * (skip ? .3 : .14);
     if (target >= 1 && prog > .993) prog = 1;
     pct.textContent = Math.round(prog*100);
     bar.style.transform = `scaleX(${prog})`;
@@ -42,11 +42,11 @@ function preloader(){
   })(t0);
   function leave(){
     gsap.timeline({onComplete:()=>{ pre.remove(); root.classList.remove('pre'); if (GFX.lenis) GFX.lenis.start(); ScrollTrigger.refresh(); }})
-      .to(lt,{'--r':'130%',duration:.7,ease:'power2.in'},0)
+      .to(lt,{'--r':'130%',duration:.55,ease:'power2.in'},0)
       .to('#pre .pfoot',{y:16,opacity:0,duration:.4,ease:'power2.in'},.1)
-      .to(logo,{scale:.9,opacity:0,duration:.55,ease:'expo.in'},.45)
-      .add(fireReady,.75)
-      .to(pre,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'},.7);
+      .to(logo,{scale:.9,opacity:0,duration:.45,ease:'expo.in'},.3)
+      .add(fireReady,.5)
+      .to(pre,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},.45);
   }
 }
 

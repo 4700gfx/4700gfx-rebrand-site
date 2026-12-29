@@ -1,5 +1,7 @@
 /* Sends a site form to /api/lead. Used by core.js and the home page. */
 window.GFXLead = {
+  // Names the form in the lead email subject: the page for audit, contact, book and the guides, "project" for the start-a-project form on other pages.
+  kind(){ const pg = location.pathname.split('/').pop() || 'home'; return ['audit','checklist','contact','book','home','guides','plan','setup','trends'].includes(pg) ? pg : 'project'; },
   fail: "That didn't send. Please try again, or message @4700gfx on Instagram.",
   collect(form){
     const out = {};
