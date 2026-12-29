@@ -18,7 +18,7 @@ const org = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: '4700 GFX Studios', url: SITE,
   logo: `${SITE}/img/logo.png`, image: `${SITE}/og.png`, foundingDate: '2022',
   description: 'Custom websites and brands for startups and Miami businesses.',
-  areaServed: 'Miami, Florida', sameAs: ['https://www.instagram.com/4700gfx', 'https://www.tiktok.com/@4700gfx', 'https://www.threads.com/@4700gfx'], email: '4700gfx@gmail.com',
+  areaServed: 'Miami, Florida', sameAs: ['https://www.instagram.com/4700gfx', 'https://www.tiktok.com/@4700gfx', 'https://www.threads.com/@4700gfx', 'https://x.com/4700gfx'], email: '4700gfx@gmail.com',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
