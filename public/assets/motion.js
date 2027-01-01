@@ -28,7 +28,7 @@ function init(){
   });
 
   /* package cards: what's included ticks in line by line */
-  $$('.tier').forEach(t=>{ const li = $$('li', t); if (li.length) gsap.from(li,{x:-14,opacity:0,duration:.6,stagger:.05,ease:'expo.out',delay:.35,scrollTrigger:once(t,'top 80%')}); });
+  $$('.tier').forEach(t=>{ const li = $$('li', t); if (li.length) gsap.from(li,{x:-14,opacity:0,duration:.6,stagger:.05,ease:'expo.out',delay:.6,scrollTrigger:once(t,'top 80%')}); });
 
   /* articles: section titles, notes and pull quotes ease up as you read */
   $$('.art').forEach(a=>{
