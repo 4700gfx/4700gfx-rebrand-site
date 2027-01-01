@@ -12,6 +12,14 @@ export const POSTS: Record<string, string> = {
 export const CASES: Record<string, string> = {
   'nail-canvas': 'The Nail Canvas', enterprises: '4700 Enterprises', moh: 'Manifests of Hope', zubar: 'ZuBar', brave: 'Brave Guidance',
 };
+// Search descriptions for each case study, from the facts on its card.
+export const CASE_DESC: Record<string, string> = {
+  'nail-canvas': 'How 4700 GFX built The Nail Canvas a 5-page salon website with online booking in 4 weeks, and doubled its online bookings.',
+  enterprises: 'How an 8-page relaunch, built in 6 weeks, grew traffic 75% for 4700 Enterprises and took it to #1 on Google for its key terms.',
+  moh: 'How 4700 GFX rebranded Manifests of Hope and built its 6-page Shopify store in 5 weeks, with a 75% rise in sales.',
+  zubar: 'How a single-page site for a South Florida lounge and event space, built in 4 weeks, cut its bounce rate by 58%.',
+  brave: 'How 4700 GFX built the first website for Brave Guidance Counseling, a private practice that now gets 65% more traffic.',
+};
 
 // Titles and descriptions follow the brand voice: plain, one claim, no hype.
 export const META: Record<string, { title: string; description: string; path: string; index?: boolean }> = {
@@ -45,13 +53,37 @@ export function content(name: string): string {
   return fs.readFileSync(path.join(process.cwd(), 'content', `${name}.html`), 'utf8');
 }
 
-export function meta(name: string, override?: { title?: string; description?: string; path?: string }) {
+// Label over the title on each page's share card.
+export function kicker(name: string): string {
+  if (name.startsWith('case-')) return 'Case study';
+  if (name.startsWith('post')) return 'Insights';
+  if (['plan', 'setup', 'trends', 'checklist'].includes(name)) return 'Free guide';
+  return ({ work: 'Work', services: 'Services', pricing: 'Pricing', about: 'About', audit: 'Free site audit', book: 'Discovery call', contact: 'Contact', insights: 'Insights', guides: 'Free guides', privacy: 'Legal', terms: 'Legal', '404': '404' } as Record<string, string>)[name] ?? '4700 GFX Studios';
+}
+// Title on a share card: the page title without the studio name.
+export function cardTitle(title: string) { return title.replace(/\s*\|\s*(Work\s*\|\s*)?4700 GFX Studios$/, ''); }
+// Every page that gets its own share card, keyed by card file name.
+// The card shows the page's own headline (its h1), so it reads like the page.
+function headline(name: string): string | null {
+  const m = content(name).match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  return m ? m[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : null;
+}
+export function cards(): Record<string, { kicker: string; title: string }> {
+  const out: Record<string, { kicker: string; title: string }> = {};
+  for (const [k, m] of Object.entries(META)) if (k !== 'index' && k !== '404') out[k] = { kicker: kicker(k), title: headline(k) ?? cardTitle(m.title) };
+  for (const [slug, name] of Object.entries(CASES)) out[`case-${slug}`] = { kicker: 'Case study', title: headline(`case-${slug}`) ?? name };
+  return out;
+}
+
+export function meta(name: string, override?: { title?: string; description?: string; path?: string; card?: string }) {
   const m = { ...META[name], ...override };
+  const card = override?.card ?? name;
+  const image = card === 'index' || card === '404' ? { url: '/og.png', width: 1200, height: 630, alt: '4700 GFX Studios' } : { url: `/og/${card}.png`, width: 1200, height: 630, alt: cardTitle(m.title) };
   return {
     title: m.title, description: m.description,
     alternates: { canonical: m.path },
     robots: META[name].index === false ? { index: false, follow: true } : undefined,
-    openGraph: { title: m.title, description: m.description, url: m.path, siteName: '4700 GFX Studios', type: 'website', images: ['/og.png'] },
-    twitter: { card: 'summary_large_image', title: m.title, description: m.description, images: ['/og.png'] },
+    openGraph: { title: m.title, description: m.description, url: m.path, siteName: '4700 GFX Studios', locale: 'en_US', type: name.startsWith('post') ? 'article' : 'website', images: [image] },
+    twitter: { card: 'summary_large_image', site: '@4700gfx', title: m.title, description: m.description, images: [image.url] },
   };
 }

@@ -1,4 +1,5 @@
 import { content } from './pages';
+import { schemaFor } from './schema';
 import fs from 'fs';
 import path from 'path';
 
@@ -18,9 +19,11 @@ export default function DesignPage({ name, slug, script }: { name: string; slug?
   const tints = fs.readFileSync(path.join(process.cwd(), 'content', 'tints.js'), 'utf8');
   const pageJs = `/js/pages/${script ?? name}.js`;
   const flip = (script ?? name) === 'work';
+  const ld = schemaFor(name, slug);
   return (
     <>
       <link rel="stylesheet" href="/assets/site.css" precedence="default" />
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
       <div id="gfx-page" data-slug={slug} style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: html }} />
       <script dangerouslySetInnerHTML={{ __html: tints }} />
       <script src="/js/vendor.js" defer />
@@ -28,6 +31,7 @@ export default function DesignPage({ name, slug, script }: { name: string; slug?
       <script src="/js/lead.js" defer />
       <script src="/assets/core.js" defer />
       <script src="/assets/v7.js" defer />
+      <script src="/assets/motion.js" defer />
       {name === 'book' && <script src="/js/calendly-fit.js" defer />}
       {name === 'book' && <script src="https://assets.calendly.com/assets/external/widget.js" async />}
       {has(pageJs) && <script src={pageJs} defer />}

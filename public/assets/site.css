@@ -526,7 +526,7 @@ form{display:grid;gap:16px}
 .fcta .floor{height:70%}
 footer{position:relative;background:var(--ink);color:var(--l);padding:clamp(56px,7vw,90px) 0 34px;overflow:hidden;border-top:1px solid var(--ln)}
 .ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
-.ft h4{font:600 13px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t);margin-bottom:14px}
+.ft h4,.ft .fh{font:600 13px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t);margin-bottom:14px}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .ft ul a{display:inline-block;padding:4px 0;font-size:15px;color:var(--mut);transition:color .3s,transform .4s var(--out)}
 .ft ul a:hover{color:var(--w);transform:translateX(4px)}
